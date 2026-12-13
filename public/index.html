@@ -67,6 +67,8 @@
     <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M5 10h10v4H5z" fill="currentColor"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19z"/></symbol>
   </svg>
 
@@ -596,99 +598,138 @@
         </div>
 
         <form class="form reveal" id="quoteForm" novalidate>
-          <div class="form__grid">
-            <label class="field">
-              <span>Seu nome *</span>
-              <input type="text" name="nome" required autocomplete="name" placeholder="Ex: João Silva" />
-            </label>
-            <label class="field">
-              <span>WhatsApp *</span>
-              <input type="tel" name="telefone" required autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" />
-            </label>
-            <label class="field">
-              <span>Nome da loja / empresa *</span>
-              <input type="text" name="empresa" required autocomplete="organization" placeholder="Ex: Loja da Maria" />
-            </label>
-            <label class="field">
-              <span>Segmento</span>
-              <select name="segmento">
-                <option value="">Selecione</option>
-                <option>Loja de roupas / moda</option>
-                <option>Loja de esportes</option>
-                <option>Alimentação / restaurante</option>
-                <option>Beleza / estética</option>
-                <option>Serviços</option>
-                <option>Eletrônicos / tecnologia</option>
-                <option>Outro</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>E-mail</span>
-              <input type="email" name="email" autocomplete="email" placeholder="voce@email.com" />
-            </label>
-            <label class="field">
-              <span>Cidade / Estado</span>
-              <input type="text" name="cidade" autocomplete="address-level2" placeholder="Ex: São Paulo - SP" />
-            </label>
-            <label class="field field--full">
-              <span>Instagram da loja</span>
-              <input type="text" name="instagram" placeholder="@sualoja" />
-            </label>
+          <ol class="form__progress" aria-label="Etapas do pedido">
+            <li class="is-current" id="progFill"><span>1</span> Preencher</li>
+            <li id="progReview"><span>2</span> Revisar</li>
+            <li><span>3</span> Enviar</li>
+          </ol>
+
+          <!-- Etapa 1: preencher -->
+          <div class="form__step" id="stepFill">
+            <h3 class="form__section" id="secDados">Seus dados</h3>
+            <div class="form__grid">
+              <label class="field">
+                <span>Nome completo *</span>
+                <input type="text" name="nome" required autocomplete="name" placeholder="Ex: João Silva" />
+              </label>
+              <label class="field">
+                <span>CPF *</span>
+                <input type="text" name="cpf" required inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" />
+                <small class="field__hint" data-for="cpf">Usado para identificar você no orçamento e no contrato.</small>
+              </label>
+              <label class="field">
+                <span>WhatsApp *</span>
+                <input type="tel" name="telefone" required autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" />
+              </label>
+              <label class="field">
+                <span>E-mail *</span>
+                <input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="voce@email.com" />
+              </label>
+            </div>
+
+            <h3 class="form__section" id="secLoja">Sua loja</h3>
+            <div class="form__grid">
+              <label class="field">
+                <span>Nome da loja / empresa *</span>
+                <input type="text" name="empresa" required autocomplete="organization" placeholder="Ex: Loja da Maria" />
+              </label>
+              <label class="field">
+                <span>Segmento</span>
+                <select name="segmento">
+                  <option value="">Selecione</option>
+                  <option>Loja de roupas / moda</option>
+                  <option>Loja de esportes</option>
+                  <option>Alimentação / restaurante</option>
+                  <option>Beleza / estética</option>
+                  <option>Serviços</option>
+                  <option>Eletrônicos / tecnologia</option>
+                  <option>Outro</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Cidade / Estado</span>
+                <input type="text" name="cidade" autocomplete="address-level2" placeholder="Ex: São Paulo - SP" />
+              </label>
+              <label class="field">
+                <span>Instagram da loja</span>
+                <input type="text" name="instagram" placeholder="@sualoja" />
+              </label>
+            </div>
+
+            <h3 class="form__section" id="secSite">Seu site</h3>
+            <fieldset class="field field--full">
+              <legend>Plano de interesse *</legend>
+              <div class="options" id="planOptions">
+                <label class="option"><input type="radio" name="plano" value="Site Simples" required /><span><b>Simples</b><small>R$350–500</small></span></label>
+                <label class="option"><input type="radio" name="plano" value="Site Médio" /><span><b>Médio</b><small>R$540–750</small></span></label>
+                <label class="option"><input type="radio" name="plano" value="Site Pro" /><span><b>Pro</b><small>a partir de R$950</small></span></label>
+                <label class="option"><input type="radio" name="plano" value="Ainda não sei" /><span><b>Não sei</b><small>me ajude</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field field--full">
+              <legend>O que você precisa no site?</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" name="recursos" value="Catálogo de produtos" /><span>Catálogo de produtos</span></label>
+                <label class="check"><input type="checkbox" name="recursos" value="Pedidos pelo WhatsApp" /><span>Pedidos pelo WhatsApp</span></label>
+                <label class="check"><input type="checkbox" name="recursos" value="Galeria de fotos" /><span>Galeria de fotos</span></label>
+                <label class="check"><input type="checkbox" name="recursos" value="Formulário de contato" /><span>Formulário de contato</span></label>
+                <label class="check"><input type="checkbox" name="recursos" value="Mapa / localização" /><span>Mapa / localização</span></label>
+                <label class="check"><input type="checkbox" name="recursos" value="Loja virtual com pagamento" /><span>Loja virtual com pagamento</span></label>
+              </div>
+            </fieldset>
+
+            <div class="form__grid">
+              <label class="field">
+                <span>Já possui site?</span>
+                <select name="possuiSite">
+                  <option value="">Selecione</option>
+                  <option>Não, será o primeiro</option>
+                  <option>Sim, quero um novo</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Prazo desejado</span>
+                <select name="prazo">
+                  <option value="">Selecione</option>
+                  <option>O quanto antes</option>
+                  <option>Até 15 dias</option>
+                  <option>Até 30 dias</option>
+                  <option>Sem pressa</option>
+                </select>
+              </label>
+              <label class="field field--full">
+                <span>Conte mais sobre sua ideia</span>
+                <textarea name="mensagem" rows="4" placeholder="Cores, referências, o que sua loja vende..."></textarea>
+              </label>
+            </div>
+
+            <p class="form__error" id="formError" role="alert" hidden></p>
+            <button type="submit" class="btn btn--primary btn--lg btn--block">
+              <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>
+              Revisar meu pedido
+            </button>
+            <p class="form__note">Você poderá conferir e editar tudo antes de enviar. Seus dados são usados apenas para montar seu orçamento. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
           </div>
 
-          <fieldset class="field field--full">
-            <legend>Plano de interesse *</legend>
-            <div class="options" id="planOptions">
-              <label class="option"><input type="radio" name="plano" value="Site Simples" required /><span><b>Simples</b><small>R$350–500</small></span></label>
-              <label class="option"><input type="radio" name="plano" value="Site Médio" /><span><b>Médio</b><small>R$540–750</small></span></label>
-              <label class="option"><input type="radio" name="plano" value="Site Pro" /><span><b>Pro</b><small>a partir de R$950</small></span></label>
-              <label class="option"><input type="radio" name="plano" value="Ainda não sei" /><span><b>Não sei</b><small>me ajude</small></span></label>
+          <!-- Etapa 2: revisar -->
+          <div class="review" id="stepReview" hidden>
+            <div class="review__head">
+              <h3 tabindex="-1" id="reviewTitle">Confira seu pedido</h3>
+              <p>Veja se está tudo certo. Se precisar mudar algo, toque em <b>Editar</b>.</p>
             </div>
-          </fieldset>
-
-          <fieldset class="field field--full">
-            <legend>O que você precisa no site?</legend>
-            <div class="checks">
-              <label class="check"><input type="checkbox" name="recursos" value="Catálogo de produtos" /><span>Catálogo de produtos</span></label>
-              <label class="check"><input type="checkbox" name="recursos" value="Pedidos pelo WhatsApp" /><span>Pedidos pelo WhatsApp</span></label>
-              <label class="check"><input type="checkbox" name="recursos" value="Galeria de fotos" /><span>Galeria de fotos</span></label>
-              <label class="check"><input type="checkbox" name="recursos" value="Formulário de contato" /><span>Formulário de contato</span></label>
-              <label class="check"><input type="checkbox" name="recursos" value="Mapa / localização" /><span>Mapa / localização</span></label>
-              <label class="check"><input type="checkbox" name="recursos" value="Loja virtual com pagamento" /><span>Loja virtual com pagamento</span></label>
+            <div class="review__list" id="reviewList"></div>
+            <div class="review__actions">
+              <button type="button" class="btn btn--primary btn--lg btn--block" id="confirmSend">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+                Confirmar e enviar pelo WhatsApp
+              </button>
+              <button type="button" class="btn btn--outline btn--block" id="backToEdit">
+                <svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>
+                Editar pedido
+              </button>
             </div>
-          </fieldset>
-
-          <div class="form__grid">
-            <label class="field">
-              <span>Já possui site?</span>
-              <select name="possuiSite">
-                <option value="">Selecione</option>
-                <option>Não, será o primeiro</option>
-                <option>Sim, quero um novo</option>
-              </select>
-            </label>
-            <label class="field">
-              <span>Prazo desejado</span>
-              <select name="prazo">
-                <option value="">Selecione</option>
-                <option>O quanto antes</option>
-                <option>Até 15 dias</option>
-                <option>Até 30 dias</option>
-                <option>Sem pressa</option>
-              </select>
-            </label>
-            <label class="field field--full">
-              <span>Conte mais sobre sua ideia</span>
-              <textarea name="mensagem" rows="4" placeholder="Cores, referências, o que sua loja vende..."></textarea>
-            </label>
           </div>
-
-          <p class="form__error" id="formError" role="alert" hidden></p>
-          <button type="submit" class="btn btn--primary btn--lg btn--block">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.7 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
-            Enviar pré-cadastro pelo WhatsApp
-          </button>
-          <p class="form__note">Seus dados são usados apenas para montar seu orçamento. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
         </form>
       </div>
     </section>
